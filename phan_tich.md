@@ -1,0 +1,3 @@
+JWT không hợp lệ vì lúc tạo token dùng key, nhưng lúc xác minh lại dùng differentKey. JWT được ký bằng Secret Key nào thì khi kiểm tra chữ ký cũng phải dùng đúng Secret Key đó. Nếu dùng key khác, chữ ký không khớp nên hệ thống báo Invalid JWT.
+
+Cách sửa là bỏ differentKey, dùng lại đúng key ban đầu để parse và verify token. Sau khi xác minh thành công, ta lấy được subject, userId, roles từ payload.
